@@ -1,0 +1,150 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pra minha Tays 💖</title>
+
+<style>
+body{
+    margin:0;
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background: linear-gradient(135deg, #ff9a9e, #fad0c4);
+    overflow:hidden;
+    font-family: 'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;
+}
+
+.painel{
+    background:white;
+    width:500px;
+    height:520px;
+    border-radius:25px;
+    text-align:center;
+    padding:30px;
+    position:relative;
+    box-shadow:0 15px 40px rgba(0,0,0,0.2);
+}
+
+h1{
+    color:#ff4d6d;
+}
+
+img{
+    width:250px;
+    margin-top:15px;
+    border-radius:15px;
+}
+
+button{
+    height:45px;
+    width:90px;
+    border:none;
+    border-radius:20px;
+    color:white;
+    cursor:pointer;
+    font-size:16px;
+    transition:0.3s;
+}
+
+#sim{
+    background:#ff4d6d;
+    margin-right:20px;
+}
+
+#sim:hover{
+    transform:scale(1.1);
+}
+
+#nao{
+    position:absolute;
+    background:#999;
+}
+
+/* Nome brilhando */
+.tays{
+    color:#ff0066;
+    font-weight:bold;
+    font-size:28px;
+    animation: brilho 1.5s infinite alternate;
+}
+
+@keyframes brilho{
+    from{
+        text-shadow: 
+        0 0 5px #ff4da6,
+        0 0 10px #ff4da6,
+        0 0 20px #ff1a8c,
+        0 0 40px #ff0066;
+    }
+    to{
+        text-shadow: 
+        0 0 10px #ff80bf,
+        0 0 20px #ff4da6,
+        0 0 30px #ff1a8c,
+        0 0 60px #ff0066;
+    }
+}
+
+/* Coração piscando */
+.coracao-piscando{
+    font-size:26px;
+    animation: piscar 1s infinite;
+}
+
+@keyframes piscar{
+    0%{ transform:scale(1); opacity:1; }
+    50%{ transform:scale(1.3); opacity:0.6; }
+    100%{ transform:scale(1); opacity:1; }
+}
+</style>
+</head>
+
+<body>
+
+<div class="painel">
+    <h1>Para minha pessoa favorita 💕</h1>
+
+    <h2>
+        <span class="tay">Tays</span>
+        <span class="coracao-piscando">❤️</span>,
+        aceita namorar comigo?
+    </h2>
+
+    <img src="zorobin.gif" alt="Zoro e Robin" width="300">
+
+    <br><br>
+
+    <button id="sim" onclick="aceitou()">Sim 💖</button>
+    <button id="nao" onmouseover="fuja()">Não 😢</button>
+</div>
+
+<script>
+
+function aceitou(){
+    alert("Eu te amo muito ❤️ Você me faz a pessoa mais feliz do mundo!");
+    window.open("https://youtube.com/shorts/dL7nDZ2PE-I?si=YBOl__ohSxPwMwhI", "_blank");
+}
+
+function fuja(){
+    var botaoNao = document.getElementById("nao");
+    var painel = document.querySelector(".painel");
+
+    var maxX = painel.offsetWidth - botaoNao.offsetWidth - 20;
+    var maxY = painel.offsetHeight - botaoNao.offsetHeight - 20;
+
+    var aleatorioX = Math.floor(Math.random() * maxX);
+    var aleatorioY = Math.floor(Math.random() * maxY);
+
+    botaoNao.style.left = aleatorioX + "px";
+    botaoNao.style.top = aleatorioY + "px";
+}
+
+</script>
+
+</body>
+</html>
+
